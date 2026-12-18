@@ -9,6 +9,8 @@ import re
 
 from frontieror import Environment, InstanceResult, Problem
 
+from agent import strategies
+
 TASK_PROMPT = """\
 # Problem Description
 
@@ -26,6 +28,9 @@ TASK_PROMPT = """\
 Based on the problem description, instance schema, and solution output schema above, write a Python function `solve(instance, time_limit_s)` that solves this optimization problem as efficiently as possible, while aiming to achieve an objective value as close to optimal as you can.
 The instance schema (instance_schema.json) specifies the type, shape, and meaning of every field in the input JSON. Your function must be able to solve any instance following this schema.
 The solution output schema (solution_schema.json) specifies the type, key format, and meaning of every field your output JSON must contain. Your output MUST strictly follow this schema: include "objective_value" (computed exactly according to the problem description) and all decision variable fields using the exact field names, key naming conventions, and nesting structure defined in the schema.
+
+### Strategy
+{strategy}
 
 ### Implementation Requirements
 1. Consider the tradeoff between solution quality against computational efficiency based on the nature of the problem. You can use any solution approach and any internal formulation you find effective.
@@ -66,6 +71,7 @@ def task(problem: Problem, environment: Environment) -> str:
         description=problem.description,
         instance_schema=problem.instance_schema,
         solution_schema=problem.solution_schema,
+        strategy=strategies.strategy(problem),
         packages=", ".join(environment.packages),
         python_version=environment.python_version,
     )
