@@ -29,7 +29,7 @@ Based on the problem description, instance schema, and solution output schema ab
 The instance schema (instance_schema.json) specifies the type, shape, and meaning of every field in the input JSON. Your function must be able to solve any instance following this schema.
 The solution output schema (solution_schema.json) specifies the type, key format, and meaning of every field your output JSON must contain. Your output MUST strictly follow this schema: include "objective_value" (computed exactly according to the problem description) and all decision variable fields using the exact field names, key naming conventions, and nesting structure defined in the schema.
 
-### Strategy
+### Your Strategy
 {strategy}
 
 ### Implementation Requirements
